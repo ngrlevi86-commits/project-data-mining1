@@ -1,0 +1,38 @@
+LAPORAN KESIMPULAN PRAKTIKUM 8
+
+1. Data bersih: 50000 baris, 19 kolom.
+2. Klaster terpilih: k=4 (siku di k=5, silhouette 0.076).
+   Silhouette rendah: batas antar klaster lemah/tumpang tindih, profil klaster perlu dibaca hati-hati.
+3. Apriori: 492 itemset, 113 aturan.
+   FP-Growth: 492 itemset, 113 aturan. Hasil sama.
+   (min_support 0.10, confidence >= 0.55, lift >= 1)
+4. Aturan terkuat:
+   - ipk=Rendah, stres=Tinggi → lama_studi=Tinggi, sosmed=Tinggi (lift 3.587, confidence 0.72)
+   - lama_studi=Tinggi, stres=Tinggi → ipk=Rendah, sosmed=Tinggi (lift 3.517, confidence 0.73)
+   - ipk=Tinggi, stres=Rendah → lama_studi=Rendah, sosmed=Rendah (lift 3.124, confidence 0.66)
+5. Kinerja model pada data uji:
+   - ipk: MAE 0.253, RMSE 0.324, R2 0.784
+   - lama_studi_tahun: MAE 0.289, RMSE 0.403, R2 0.811
+6. Fitur paling berpengaruh:
+   - ipk: jam_sosmed_per_hari (importance 0.51). Saat jam_sosmed_per_hari naik, ipk cenderung turun (korelasi -0.65).
+   - lama_studi_tahun: jam_sosmed_per_hari (importance 0.46). Saat jam_sosmed_per_hari naik, lama_studi_tahun cenderung naik (korelasi 0.61).
+7. Rata-rata perilaku (kelompok vs semua mahasiswa):
+   IPK 25% teratas:
+   - jam_sosmed_per_hari: 2.22 vs 3.95
+   - stress_level: 3.65 vs 5.01
+   - jam_belajar_per_hari: 5.52 vs 4.52
+   - pct_kehadiran: 84.84 vs 81.86
+   Lulus 25% tercepat:
+   - jam_sosmed_per_hari: 2.30 vs 3.95
+   - stress_level: 3.64 vs 5.01
+   - jam_belajar_per_hari: 5.65 vs 4.52
+   - pct_kehadiran: 85.56 vs 81.86
+
+Rekomendasi: prioritaskan pendampingan pada perilaku yang paling berbeda di poin 7.
+Catatan: hasil ini menunjukkan hubungan, bukan sebab-akibat, dan data merupakan simulasi.
+
+Prediksi skenario:
+               ipk  lama_studi_tahun
+Disiplin      3.99              3.50
+Candu sosmed  1.10              6.00
+Umum          3.00              4.56
